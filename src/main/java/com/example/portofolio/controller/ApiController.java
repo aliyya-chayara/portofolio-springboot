@@ -1,0 +1,63 @@
+package com.example.portofolio.controller;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.portofolio.model.ContactMessage;
+import com.example.portofolio.model.Education;
+import com.example.portofolio.model.Profile;
+import com.example.portofolio.model.Project;
+import com.example.portofolio.model.Skill;
+import com.example.portofolio.service.PortfolioService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api")
+public class ApiController {
+
+    private final PortfolioService service;
+
+    public ApiController(PortfolioService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/profile")
+    public Profile getProfile() {
+        return service.getProfile();
+    }
+
+    @GetMapping("/educations")
+    public List<Education> getEducations() {
+        return service.getEducations();
+    }
+
+    @GetMapping("/skills")
+    public List<Skill> getSkills() {
+        return service.getSkills();
+    }
+
+    @GetMapping("/projects")
+    public List<Project> getProjects() {
+        return service.getProjects();
+    }
+
+    @PostMapping("/contact")
+    public ResponseEntity<?> createMessage(@Valid @RequestBody ContactMessage message) {
+        ContactMessage saved = service.addMessage(message);
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+            Map.of(
+                "message", "Pesan berhasil dikirim",
+                "data", saved
+            )
+        );
+    }
+}

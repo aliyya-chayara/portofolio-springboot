@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile != null ? profile.nama + ' — Portofolio' : 'Portofolio'}">Portofolio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body id="beranda">
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#beranda" class="brand-logo">Portofolio<span>.</span> 🌸</a>
+            <div class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#pendidikan">Pendidikan</a>
+                <a href="#keahlian">Keahlian</a>
+                <a href="#proyek">Proyek</a>
+                <a href="#kontak" class="nav-cta">Kontak Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="profil" class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <p class="eyebrow">HALO, SELAMAT DATANG DI PORTOFOLIO SAYA !!</p>
+                <h1 class="hero-greeting">
+                    Hai, saya
+                    <span class="hero-name" th:text="${profile.nama}">Nama Lengkap</span>
+                </h1>
+                <p class="hero-prodi" th:text="${profile.programStudi}">Program Studi</p>
+                <p class="hero-desc" th:text="${profile.deskripsi}">Deskripsi singkat</p>
+                <p class="hero-nim" th:if="${profile.nim != null and !#strings.isEmpty(profile.nim)}"
+                   th:text="'NIM: ' + ${profile.nim}">NIM</p>
+
+                <div class="hero-actions">
+                    <a href="#proyek" class="btn-primary">Lihat Proyek Saya</a>
+                    <a href="#kontak" class="btn-secondary">Hubungi Saya</a>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrap">
+                <div class="photo-arch">
+                    <img th:if="${profile != null and profile.fotoUrl != null and !#strings.isEmpty(profile.fotoUrl)}"
+                         th:src="@{${profile.fotoUrl}}"
+                         th:alt="${profile.nama}"
+                         class="profile-photo">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-stack">
+        <section id="pendidikan" class="section-box">
+            <div class="section-head">
+                <span class="section-tag">RIWAYAT BELAJAR</span>
+                <h2>Pendidikan</h2>
+            </div>
+            <div class="card-grid">
+                <article class="soft-card" th:each="edu : ${educations}">
+                    <span class="badge-pink" th:text="${edu.periode}">Periode</span>
+                    <h3 th:text="${edu.jenjang}">Jenjang</h3>
+                    <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
+                    <p class="card-desc" th:text="${edu.keterangan}">Keterangan</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="keahlian" class="section-box">
+            <div class="section-head">
+                <span class="section-tag">KEMAMPUAN</span>
+                <h2>Keahlian</h2>
+            </div>
+            <div class="skill-cloud">
+                <div class="skill-pill" th:each="skill : ${skills}" th:text="${skill.nama}">Skill</div>
+            </div>
+        </section>
+
+        <section id="proyek" class="section-box">
+            <div class="section-head">
+                <span class="section-tag">KARYA &amp; LATIHAN</span>
+                <h2>Proyek</h2>
+            </div>
+            <div class="card-grid">
+                <article class="soft-card" th:each="proj : ${projects}">
+                    <h3 th:text="${proj.judul}">Judul Proyek</h3>
+                    <p class="card-desc" th:text="${proj.deskripsi}">Deskripsi Proyek</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="kontak" class="section-box">
+            <div class="section-head">
+                <span class="section-tag">HUBUNGI SAYA</span>
+                <h2>Kontak Saya</h2>
+                <p class="section-lead">
+                    Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Silakan kirimkan pesan melalui formulir di bawah ini, dan saya akan membalasnya sesegera mungkin.
+                </p>
+            </div>
+
+            <p class="notice success" th:if="${contactSuccess}" th:text="${contactSuccess}"></p>
+            <p class="notice error" th:if="${contactError}" th:text="${contactError}"></p>
+
+            <form class="form-layout" th:action="@{/contact}" th:object="${contactMessage}" method="post">
+                <div class="field-group">
+                    <label for="nama">Nama</label>
+                    <input id="nama" type="text" th:field="*{nama}" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" th:field="*{email}" placeholder="nama@email.com" required>
+                </div>
+                <div class="field-group full-col">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" rows="4" th:field="*{pesan}" placeholder="Tulis pesan Anda" required></textarea>
+                </div>
+                <div class="full-col">
+                    <button type="submit" class="btn-primary">Kirim Pesan</button>
+                </div>
+            </form>
+
+            <p class="social-line">
+    Follow me on Instagram — <a href="https://instagram.com/aliiyaarnchyr" target="_blank">@aliiyaarnchyr</a>
+    <br>
+    Email — <a href="mailto:aliyya@mhs.cwe.ac.id">aliyya@mhs.cwe.ac.id</a>
+    <br>
+    GitHub — <a href="https://github.com/aliyya-chayara" target="_blank">github.com/aliyya-chayara</a>
+</p>
+        </section>
+    </main>
+</body>
+</html>

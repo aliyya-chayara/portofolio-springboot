@@ -1,0 +1,123 @@
+package com.example.portofolio.service;
+
+import com.example.portofolio.model.ContactMessage;
+import com.example.portofolio.model.Education;
+import com.example.portofolio.model.Profile;
+import com.example.portofolio.model.Project;
+import com.example.portofolio.model.Skill;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+
+@Service
+public class PortfolioService {
+
+    private final Profile profile;
+    private final List<Education> educations;
+    private final List<Skill> skills;
+    private final List<Project> projects;
+    private final List<ContactMessage> messages = new ArrayList<>();
+    private final AtomicLong messageIdCounter = new AtomicLong(1);
+
+    public PortfolioService() {
+        this.profile = createProfile();
+        this.educations = createEducations();
+        this.skills = createSkills();
+        this.projects = createProjects();
+    }
+
+    private Profile createProfile() {
+    return new Profile(
+        "ALIYYA RAENI CHAYARA",
+        "202515005",
+        "Teknologi Rekayasa Perangkat Lunak",
+        "/image/WhatsApp Image 2026-12-20 at 19.24.30.jpeg",
+        "Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi dengan program studi Teknologi Rekayasa Perangkat Lunak, yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi terkini. Aku juga aktif mengikuti berbagai kegiatan kampus terutama dalam lingkungan program studi, yang memungkinkan aku untuk terus mengembangkan keterampilan dan pengetahuan di bidang teknologi.",
+        "aliyya@mhs.cwe.ac.id",
+        "https://github.com/aliyya-chayara"
+    );
+}
+
+
+        private List<Education> createEducations() {
+        List<Education> list = new ArrayList<>();
+        list.add(new Education(
+                "D4 / Sarjana Terapan",
+                "Politeknik Kelapa Sawit Citra Widya Edukasi",
+                "2025 - Sekarang",
+                "Teknologi Rekayasa Perangkat Lunak"
+        ));
+        list.add(new Education(
+                "SMA",
+                "SMAN 2 MUKOMUKO",
+                "2022 - 2025",
+                "Matematika dan Ilmu Pengetahuan Alam"
+        ));
+        return list;
+    }
+
+
+        private List<Skill> createSkills() {
+        List<Skill> list = new ArrayList<>();
+        list.add(new Skill(1L, "Java", "Menengah", "Backend"));
+        list.add(new Skill(2L, "Spring Boot", "Menengah", "Backend"));
+        list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
+        list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
+        list.add(new Skill(5L, "SQL", "Menengah", "Database"));
+        return list;
+    }
+
+        private List<Project> createProjects() {
+        List<Project> list = new ArrayList<>();
+        list.add(new Project(
+                1L,
+                "Aplikasi Portofolio Web",
+                "Website portofolio pribadi untuk menampilkan profil, pendidikan, keahlian, proyek, dan form kontak.",
+                "Java, Spring Boot, Thymeleaf, HTML/CSS"
+        ));
+        list.add(new Project(
+                2L,
+                "Sistem Manajemen Tugas",
+                "Aplikasi sederhana untuk mencatat daftar tugas harian, tenggat waktu, dan status penyelesaian.",
+                "Java, Spring Boot, MySQL"
+        ));
+        list.add(new Project(
+                3L,
+                "Landing Page Kampus",
+                "Halaman informasi kegiatan mahasiswa dan profil program studi dengan tampilan responsif.",
+                "HTML, CSS, JavaScript"
+        ));
+        return list;
+    }
+
+    public Profile getProfile() {
+        return profile;
+    }
+
+    public List<Education> getEducations() {
+        return educations;
+    }
+
+    public List<Skill> getSkills() {
+        return skills;
+    }
+
+    public List<Project> getProjects() {
+        return projects;
+    }
+
+    public List<ContactMessage> getMessages() {
+        return Collections.unmodifiableList(messages);
+    }
+
+    public ContactMessage addMessage(ContactMessage message) {
+    message.setId(messageIdCounter.getAndIncrement());
+    message.setDikirimPada(LocalDateTime.now());
+    messages.add(message);
+    return message;
+}
+}
