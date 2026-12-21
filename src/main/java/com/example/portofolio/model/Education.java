@@ -1,8 +1,10 @@
 package com.example.portofolio.model;
 
 public record Education(
+        Long id,
+        String periode,
         String jenjang,
         String institusi,
-        String periode,
-        String keterangan
+        String jurusan,
+        String detailCerita
 ) {}

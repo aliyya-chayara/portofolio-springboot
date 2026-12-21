@@ -43,21 +43,33 @@ public class PortfolioService {
     }
 
     private List<Education> createEducations() {
-        List<Education> list = new ArrayList<>();
-        list.add(new Education(
-                "D4 / Sarjana Terapan",
-                "Politeknik Kelapa Sawit Citra Widya Edukasi",
-                "2025 - Sekarang",
-                "Teknologi Rekayasa Perangkat Lunak"
-        ));
-        list.add(new Education(
-                "SMA",
-                "SMAN 2 MUKOMUKO",
-                "2022 - 2025",
-                "Matematika dan Ilmu Pengetahuan Alam"
-        ));
-        return list;
-    }
+    return List.of(
+            new Education(
+                    1L,
+                    "2025 - SEKARANG",
+                    "D4 / Sarjana Terapan",
+                    "Politeknik Kelapa Sawit Citra Widya Edukasi",
+                    "Teknologi Rekayasa Perangkat Lunak",
+                    "Saat ini menempuh pendidikan Teknologi Rekayasa Perangkat Lunak dan sedang mendalami pengembangan aplikasi web, Java, serta Spring Boot. Fokus utama saya adalah membiasakan diri menulis kode yang rapi dan membangun proyek-proyek latihan secara bertahap."
+            ),
+            new Education(
+                    2L,
+                    "2022 - 2025",
+                    "SMA",
+                    "SMAN 2 MUKOMUKO",
+                    "Matematika dan Ilmu Pengetahuan Alam",
+                    "Selama bersekolah di SMAN 2 Mukomuko, saya belajar mengatur waktu, bekerja sama dalam tugas kelompok, dan membangun kebiasaan belajar yang konsisten. Masa SMA menjadi titik awal ketertarikan saya pada dunia teknologi dan pemecahan masalah."
+            )
+    );
+}
+
+public Education findEducationById(Long id) {
+    return educations.stream()
+            .filter(edu -> edu.id().equals(id))
+            .findFirst()
+            .orElse(null);
+}
+
 
     private List<Skill> createSkills() {
     return List.of(

@@ -51,19 +51,27 @@
     </header>
 
     <main class="content-stack">
-        <section id="pendidikan" class="section-box">
-            <div class="section-head">
-                <span class="section-tag">RIWAYAT BELAJAR</span>
-                <h2>Pendidikan</h2>
-            </div>
-            <div class="card-grid">
-                <article class="soft-card" th:each="edu : ${educations}">
-                    <span class="badge-pink" th:text="${edu.periode}">Periode</span>
-                    <h3 th:text="${edu.jenjang}">Jenjang</h3>
-                    <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
-                    <p class="card-desc" th:text="${edu.keterangan}">Keterangan</p>
-                </article>
-            </div>
+       <section id="pendidikan" class="section-box">
+    <div class="card-grid">
+        <article class="soft-card" th:each="edu : ${educations}">
+            <span class="badge-pink" th:text="${edu.periode}">Periode</span>
+            <h3 th:text="${edu.jenjang}">Jenjang</h3>
+            <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
+            <p class="card-desc" th:text="${edu.keterangan}">Keterangan</p>
+        </article>
+    </div>
+    <div class="card-grid">
+    <article class="soft-card" th:each="edu : ${educations}">
+        <a th:href="@{/pendidikan/{id}(id=${edu.id})}" style="text-decoration: none; color: inherit; display: block;">
+            <span class="badge-pink" th:text="${edu.periode}">Periode</span>
+            <h3 th:text="${edu.jenjang}">Jenjang</h3>
+            <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
+            <p class="card-desc" th:text="${edu.jurusan}">Jurusan</p>
+        </a>
+    </article>
+</div>
+</section>
+
         </section>
 
                        <section id="keahlian" class="section-box">
@@ -71,12 +79,14 @@
                 <span class="section-tag">KEMAMPUAN</span>
                 <h2>Keahlian</h2>
             </div>
-            <div class="card-grid">
+                        <div class="card-grid">
                 <article class="soft-card" th:each="skill : ${skills}">
                     <span class="badge-pink" th:text="${skill.tingkatPenguasaan}">Menengah</span>
                     <h3 th:text="${skill.nama}">Nama Skill</h3>
                     <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}"
                        th:text="${skill.kategori}">Kategori</p>
+                    <p class="card-desc" th:if="${skill.keterangan != null and !#strings.isEmpty(skill.keterangan)}"
+                       th:text="${skill.keterangan}">Keterangan singkat</p>
                 </article>
             </div>
         </section>
