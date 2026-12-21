@@ -68,6 +68,7 @@ public class PortfolioService {
         list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
         list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
         list.add(new Skill(5L, "SQL", "Menengah", "Database"));
+
         return list;
     }
 
