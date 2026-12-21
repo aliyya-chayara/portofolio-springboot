@@ -127,6 +127,20 @@ public Project addProject(Project project) {
     getProjects().add(project);
     return project;
 }
+public boolean deleteProjectById(Long id) {
+    return getProjects().removeIf(p -> id.equals(p.getId()));
+}
+public Project updateProjectById(Long id, Project updatedProject) {
+    for (Project project : getProjects()) {
+        if (id.equals(project.getId())) {
+            project.setJudul(updatedProject.getJudul());
+            project.setDeskripsi(updatedProject.getDeskripsi());
+            project.setTeknologi(updatedProject.getTeknologi());
+            return project;
+        }
+    }
+    return null;
+}
 
     public Profile getProfile() {
         return profile;

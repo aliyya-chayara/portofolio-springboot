@@ -5,9 +5,11 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -64,6 +66,24 @@ public ResponseEntity<Project> getProjectById(@PathVariable Long id) {
 public ResponseEntity<Project> createProject(@RequestBody Project project) {
     Project saved = service.addProject(project);
     return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+}
+@DeleteMapping("/projects/{id}")
+public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
+    boolean deleted = service.deleteProjectById(id);
+    if (!deleted) {
+        return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.noContent().build();
+}
+@PutMapping("/projects/{id}")
+public ResponseEntity<Project> updateProject(
+        @PathVariable Long id,
+        @RequestBody Project updatedProject) {
+    Project saved = service.updateProjectById(id, updatedProject);
+    if (saved == null) {
+        return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(saved);
 }
 
 
