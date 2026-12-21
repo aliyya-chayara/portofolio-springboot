@@ -2,6 +2,7 @@ package com.example.portofolio.service;
 
 import com.example.portofolio.model.ContactMessage;
 import com.example.portofolio.model.Education;
+import com.example.portofolio.model.Organization;
 import com.example.portofolio.model.Profile;
 import com.example.portofolio.model.Project;
 import com.example.portofolio.model.Skill;
@@ -100,6 +101,17 @@ public class PortfolioService {
         ));
         return list;
     }
+
+    public List<Organization> getOrganizations() {
+    return List.of(
+        new Organization(
+            "2025 - Sekarang",
+            "Anggota Divisi Public Relations",
+            "HIMAPRODI TRPL",
+            "Sebagai anggota divisi Public Relations, saya bertanggung jawab untuk mengelola komunikasi eksternal organisasi, termasuk promosi kegiatan, pengelolaan media sosial, dan membangun hubungan dengan pihak luar untuk meningkatkan visibilitas dan reputasi organisasi."
+        )
+    );
+}
 
     public Profile getProfile() {
         return profile;
