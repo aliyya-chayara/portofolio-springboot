@@ -102,6 +102,21 @@
             </div>
         </section>
 
+        <section id="organisasi" class="section-box">
+    <div class="section-head">
+        <span class="section-tag">PENGALAMAN</span>
+        <h2>Organisasi</h2>
+    </div>
+    <div class="card-grid">
+        <article class="soft-card" th:each="org : ${organizations}">
+            <span class="badge-pink" th:text="${org.periode}">Periode</span>
+            <h3 th:text="${org.peran}">Peran</h3>
+            <p class="card-subtitle" th:text="${org.namaOrganisasi}">Nama Organisasi</p>
+            <p class="card-desc" th:text="${org.deskripsi}">Deskripsi</p>
+        </article>
+    </div>
+</section>
+
         <section id="kontak" class="section-box">
             <div class="section-head">
                 <span class="section-tag">HUBUNGI SAYA</span>

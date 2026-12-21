@@ -28,6 +28,7 @@ public class PageController {
         model.addAttribute("projects", service.getProjects());
         if (!model.containsAttribute("contactMessage")) {
             model.addAttribute("contactMessage", new ContactMessage());
+            model.addAttribute("organizations", service.getOrganizations());
         }
         return "index";
     }
