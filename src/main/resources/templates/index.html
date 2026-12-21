@@ -71,15 +71,13 @@
                 <span class="section-tag">KEMAMPUAN</span>
                 <h2>Keahlian</h2>
             </div>
-                        <div class="card-grid">
-                <article class="soft-card" th:each="skill : ${skills}">
-                    <span class="badge-tag" th:text="${skill.tingkat}">Menengah</span>
-                    <h3 th:text="${skill.nama}">Nama Skill</h3>
-                    <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}"
-                       th:text="${skill.kategori}">Kategori</p>
-                    <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}" th:text="${skill.kategori}">Kategori</p>
-                       th:text="${skill.keterangan}">Keterangan singkat</p>
-                </article>
+            <div class="card-grid">
+                 <article class="soft-card" th:each="skill : ${skills}">
+                     <span class="badge-tag" th:text="${skill.tingkat}">Menengah</span>
+                     <h3 th:text="${skill.nama}">Nama Skill</h3>
+                     <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}" th:text="${skill.kategori}">Kategori</p>
+        </article>
+
             </div>
 
         </section>
