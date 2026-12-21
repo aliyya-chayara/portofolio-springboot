@@ -73,10 +73,15 @@
             </div>
             <div class="card-grid">
                  <article class="soft-card" th:each="skill : ${skills}">
-                     <span class="badge-tag" th:text="${skill.tingkat}">Menengah</span>
-                     <h3 th:text="${skill.nama}">Nama Skill</h3>
-                     <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}" th:text="${skill.kategori}">Kategori</p>
-        </article>
+    <span class="badge-tag" th:text="${skill.tingkat}">Menengah</span>
+    <h3 th:text="${skill.nama}">Nama Skill</h3>
+    <p class="card-desc" th:if="${skill.nama == 'Java'}">Digunakan untuk membangun logika aplikasi berorientasi objek yang terstruktur. Sering dipakai dalam latihan pembuatan program dan backend.</p>
+    <p class="card-desc" th:if="${skill.nama == 'Spring Boot'}">Membantu membuat layanan backend dan REST API dengan lebih cepat. Digunakan untuk menghubungkan logika aplikasi dengan halaman dan data.</p>
+    <p class="card-desc" th:if="${skill.nama == 'HTML & CSS'}">Digunakan untuk menyusun struktur halaman web dan mengatur tampilan visual. Membantu membuat tata letak antarmuka yang rapi dan responsif.</p>
+    <p class="card-desc" th:if="${skill.nama == 'Git & GitHub'}">Digunakan untuk mencatat riwayat perubahan kode dan menyimpan proyek secara daring. Memudahkan pengelolaan versi kode serta kolaborasi pengembangan.</p>
+    <p class="card-desc" th:if="${skill.nama == 'SQL'}">Digunakan untuk mengelola, mengambil, dan menyaring data pada basis data relasional. Membantu memastikan data aplikasi tersimpan dengan teratur dan akurat.</p>
+</article>
+
 
             </div>
 
