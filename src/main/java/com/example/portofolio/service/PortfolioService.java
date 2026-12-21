@@ -108,12 +108,10 @@ public class PortfolioService {
             "2025 - Sekarang",
             "Anggota Divisi Public Relations",
             "HIMAPRODI TRPL",
-            "Sebagai anggota divisi Public Relations, saya bertanggung jawab untuk mengelola komunikasi eksternal organisasi, termasuk promosi kegiatan, pengelolaan media sosial, dan membangun hubungan dengan pihak luar untuk meningkatkan visibilitas dan reputasi organisasi.",
-            "/image/WhatsApp Image 2026-12-21 at 13.46.22.jpeg"
+            "Sebagai anggota divisi Public Relations, saya bertanggung jawab untuk mengelola komunikasi eksternal organisasi, termasuk promosi kegiatan, pengelolaan media sosial, dan membangun hubungan dengan pihak luar untuk meningkatkan visibilitas dan reputasi organisasi."
         )
     );
 }
-
 
     public Profile getProfile() {
         return profile;

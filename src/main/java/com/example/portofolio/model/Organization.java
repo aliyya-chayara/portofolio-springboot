@@ -5,14 +5,12 @@ public class Organization {
     private String peran;
     private String namaOrganisasi;
     private String deskripsi;
-    private String gambar;
 
-    public Organization(String periode, String peran, String namaOrganisasi, String deskripsi, String gambar) {
+    public Organization(String periode, String peran, String namaOrganisasi, String deskripsi) {
         this.periode = periode;
         this.peran = peran;
         this.namaOrganisasi = namaOrganisasi;
         this.deskripsi = deskripsi;
-        this.gambar = gambar;
     }
 
     public String getPeriode() {
@@ -29,10 +27,6 @@ public class Organization {
 
     public String getDeskripsi() {
         return deskripsi;
-    }
-
-    public String getGambar() {
-        return gambar;
     }
 }
 
