@@ -112,6 +112,21 @@ public class PortfolioService {
         )
     );
 }
+public Project getProjectById(Long id) {
+    return getProjects().stream()
+            .filter(p -> p.getId() != null && p.getId().equals(id))
+            .findFirst()
+            .orElse(null);
+}
+public Project addProject(Project project) {
+    Long nextId = getProjects().stream()
+            .mapToLong(p -> p.getId() != null ? p.getId() : 0L)
+            .max()
+            .orElse(0L) + 1L;
+    project.setId(nextId);
+    getProjects().add(project);
+    return project;
+}
 
     public Profile getProfile() {
         return profile;
