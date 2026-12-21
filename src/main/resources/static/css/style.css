@@ -297,17 +297,18 @@ body {
 }
 
 .soft-card {
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--pink-hairline);
-    border-radius: 0;
-    padding: 24px 0 0;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    background: var(--surface);
+    border: 1px solid var(--pink-hairline);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 26px rgba(92, 36, 61, 0.04);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .soft-card:hover {
-    border-top-color: var(--pink-primary);
+    border-color: var(--pink-primary);
     transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(92, 36, 61, 0.08);
 }
 
 .badge-pink {

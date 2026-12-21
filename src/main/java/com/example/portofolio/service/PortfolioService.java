@@ -46,16 +46,22 @@ public class PortfolioService {
         private List<Education> createEducations() {
         List<Education> list = new ArrayList<>();
         list.add(new Education(
-                "D4 / Sarjana Terapan",
-                "Politeknik Kelapa Sawit Citra Widya Edukasi",
-                "2025 - Sekarang",
-                "Teknologi Rekayasa Perangkat Lunak"
+                "SMP",
+                "SMPN 2 MUKOMUKO",
+                "2019 - 2022",
+                "Ilmu Pengetahuan Alam"
         ));
         list.add(new Education(
                 "SMA",
                 "SMAN 2 MUKOMUKO",
                 "2022 - 2025",
                 "Matematika dan Ilmu Pengetahuan Alam"
+        ));
+        list.add(new Education(
+                "D4 / Sarjana Terapan",
+                "Politeknik Kelapa Sawit Citra Widya Edukasi",
+                "2025 - Sekarang",
+                "Teknologi Rekayasa Perangkat Lunak"
         ));
         return list;
     }
@@ -76,21 +82,21 @@ public class PortfolioService {
         List<Project> list = new ArrayList<>();
         list.add(new Project(
                 1L,
-                "Aplikasi Portofolio Web",
-                "Website portofolio pribadi untuk menampilkan profil, pendidikan, keahlian, proyek, dan form kontak.",
+                "Website Portofolio Pribadi",
+                "Website portofolio pribadi yang berisi informasi tentang profil, pendidikan, keahlian, proyek, dan form kontak, memudahkan orang lain untuk mengetahui lebih banyak tentang saya dan menghubungi saya secara langsung.",
                 "Java, Spring Boot, Thymeleaf, HTML/CSS"
         ));
         list.add(new Project(
                 2L,
-                "Sistem Manajemen Tugas",
-                "Aplikasi sederhana untuk mencatat daftar tugas harian, tenggat waktu, dan status penyelesaian.",
-                "Java, Spring Boot, MySQL"
+                "Sistem Aplikasi SawitCuan",
+                "Aplikasi sederhana untuk mencatat daftar panen sawit, pendapatan hasil panen, status buah sawit, serta pengelolaan data, agar mempermudah para petani dalam mengelola aktivitas mereka.",
+                "Java, Spring Boot, Thymeleaf, HTML/CSS dan figma"
         ));
         list.add(new Project(
                 3L,
-                "Landing Page Kampus",
-                "Halaman informasi kegiatan mahasiswa dan profil program studi dengan tampilan responsif.",
-                "HTML, CSS, JavaScript"
+                "Pembuatan Sistem Peminjaman Kendaraan kampus berbasis web",
+                "Sistem untuk mengelola peminjaman kendaraan di lingkungan kampus bagi dosen dan staff, termasuk fitur pemesanan, persetujuan, dan pelacakan status kendaraan.",
+                "HTML, CSS, JavaScript, PHP, MySQL"
         ));
         return list;
     }
