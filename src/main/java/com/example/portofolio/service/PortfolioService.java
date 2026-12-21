@@ -60,15 +60,45 @@ public class PortfolioService {
     }
 
     private List<Skill> createSkills() {
-        List<Skill> list = new ArrayList<>();
-        // Argumen ke-3 adalah tingkat kemampuan: "Dasar", "Menengah", atau "Mahir"
-        list.add(new Skill(1L, "Java", "Menengah", "Backend"));
-        list.add(new Skill(2L, "Spring Boot", "Dasar", "Backend"));
-        list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
-        list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
-        list.add(new Skill(5L, "SQL", "Dasar", "Database"));
-        return list;
-    }
+    return List.of(
+            new Skill(
+                    1L,
+                    "Java",
+                    "Menengah",
+                    "Backend",
+                    "Menguasai konsep dasar pemrograman berorientasi objek dan struktur logika aplikasi. Terbiasa menggunakannya untuk membangun alur program backend yang rapi."
+            ),
+            new Skill(
+                    2L,
+                    "Spring Boot",
+                    "Dasar",
+                    "Backend",
+                    "Mampu membuat aplikasi web dan layanan backend dengan struktur proyek standar. Masih terus mendalami konfigurasi dan integrasi fitur lanjutan secara bertahap."
+            ),
+            new Skill(
+                    3L,
+                    "HTML & CSS",
+                    "Menengah",
+                    "Frontend",
+                    "Dapat menyusun struktur halaman web serta mengatur tata letak dan tampilan responsif. Cocok untuk menerjemahkan desain menjadi antarmuka yang nyaman dilihat."
+            ),
+            new Skill(
+                    4L,
+                    "Git & GitHub",
+                    "Menengah",
+                    "Tools",
+                    "Terbiasa mencatat riwayat perubahan kode menggunakan commit dan branch. Mampu melakukan sinkronisasi antara proyek lokal dan repositori jarak jauh."
+            ),
+            new Skill(
+                    5L,
+                    "SQL",
+                    "Dasar",
+                    "Database",
+                    "Memahami perintah dasar untuk mengambil, menyaring, dan mengelola data pada tabel. Sedang memperkuat pemahaman pada perancangan relasi antar tabel."
+            )
+    );
+}
+
 
     private List<Project> createProjects() {
         List<Project> list = new ArrayList<>();

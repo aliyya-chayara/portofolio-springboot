@@ -66,18 +66,22 @@
             </div>
         </section>
 
-        <section id="keahlian" class="section-box">
+                       <section id="keahlian" class="section-box">
             <div class="section-head">
                 <span class="section-tag">KEMAMPUAN</span>
                 <h2>Keahlian</h2>
             </div>
-            <div class="skill-cloud">
-                <div class="skill-pill" th:each="skill : ${skills}">
-                    <span class="skill-name" th:text="${skill.nama}">Skill</span>
-                    <span class="skill-level" th:text="${skill.level}">Menengah</span>
-                </div>
+            <div class="card-grid">
+                <article class="soft-card" th:each="skill : ${skills}">
+                    <span class="badge-pink" th:text="${skill.tingkatPenguasaan}">Menengah</span>
+                    <h3 th:text="${skill.nama}">Nama Skill</h3>
+                    <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}"
+                       th:text="${skill.kategori}">Kategori</p>
+                </article>
             </div>
         </section>
+
+
 
         <section id="proyek" class="section-box">
             <div class="section-head">
@@ -122,9 +126,25 @@
                 </div>
             </form>
 
-            <p class="social-line">
-                Follow me on Instagram — <a href="https://instagram.com/username_kamu" target="_blank" rel="noopener noreferrer">@username_kamu</a>
-            </p>
+            <div class="contact-links">
+    <p>
+        Email:
+        <a href="mailto:aliyya@mhs.cwe.ac.id">aliyya@mhs.cwe.ac.id</a>
+    </p>
+    <p>
+        GitHub:
+        <a href="https://github.com/aliyya-chayara" target="_blank" rel="noopener noreferrer">
+            github.com/aliyya-chayara
+        </a>
+    </p>
+    <p>
+        Follow me on Instagram —
+        <a href="https://instagram.com/aliiyyaarnchyr" target="_blank" rel="noopener noreferrer">
+            @aliiyyaarnchyr
+        </a>
+    </p>
+</div>
+
         </section>
     </main>
 </body>
