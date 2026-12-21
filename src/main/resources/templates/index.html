@@ -5,25 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${siteTitle}">ALIYYA RAENI CHAYARA — Portofolio</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <style>
-        .tab-panel { display: none; }
-        .tab-panel.is-active { display: block; }
-        .detail-card { margin-top: 20px; padding: 24px; border-radius: 14px; border: 1px solid #eadce0; background: #fdf4f6; }
-        .btn-back { margin-bottom: 16px; }
-    </style>
 </head>
 <body th:data-terkirim="${terkirim} ? 'true' : 'false'">
     <header class="site-header">
         <div class="container nav-bar">
-            <a class="brand" href="#" data-tab="profil">
+            <a class="brand" href="#beranda" data-tab="beranda">
                 <span th:text="${brandName}">Portofolio.</span>
                 <span class="brand-flower" aria-hidden="true">&#10047;</span>
             </a>
 
             <nav class="nav-links" aria-label="Navigasi Utama">
-                <a href="#profil" data-tab="profil" class="active">Profil</a>
+                <a href="#beranda" data-tab="beranda" class="active">Beranda</a>
                 <a href="#pendidikan" data-tab="pendidikan">Pendidikan</a>
-                <a href="#kemampuan" data-tab="kemampuan">Kemampuan</a>
+                <a href="#keahlian" data-tab="keahlian">Keahlian</a>
                 <a href="#proyek" data-tab="proyek">Proyek</a>
                 <a href="#kontak" data-tab="kontak" class="nav-cta">Kontak Saya</a>
             </nav>
@@ -31,93 +25,101 @@
     </header>
 
     <main class="container page-main">
-        <!-- 1. PROFIL -->
-        <section id="profil" class="page-panel tab-panel is-active">
-            <p class="eyebrow">PROFIL</p>
-            <h1 class="page-title" th:text="${namaLengkap}">Aliyya Raeni Chayara</h1>
-            <p class="lead-text">
-                Selamat datang di halaman portofolio saya. Klik menu di atas untuk berpindah tampilan ke Pendidikan, Kemampuan, Proyek, dan Kontak Saya.
-            </p>
-            <div class="quick-links">
-                <a href="#pendidikan" data-tab="pendidikan" class="btn-primary">Lihat Pendidikan</a>
-                <a href="#kontak" data-tab="kontak" class="btn-secondary">Kontak Saya</a>
+        <!-- BERANDA -->
+        <section id="beranda" class="tab-panel is-active hero-grid">
+            <div class="hero-text">
+                <h1 class="hero-greeting">Hai, saya</h1>
+                <h2 class="hero-name" th:text="${#strings.toUpperCase(namaLengkap)}">ALIYYA RAENI CHAYARA</h2>
+                <p class="hero-role">Teknologi Rekayasa Perangkat Lunak</p>
+
+                <p class="hero-bio">
+                    Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi dengan program studi Teknologi Rekayasa Perangkat Lunak, yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi terkini. Aku senang belajar hal-hal baru, terutama dalam dunia pemrograman dan pengembangan aplikasi. Selain itu, aku juga aktif mengikuti berbagai kegiatan kampus terutama dalam lingkungan program studi, yang memungkinkan aku untuk terus mengembangkan keterampilan dan pengetahuan di bidang teknologi. Aku percaya bahwa kolaborasi dan kerja tim adalah kunci kesuksesan dalam dunia teknologi, dan aku selalu berusaha untuk berkontribusi secara positif dalam setiap proyek yang aku ikuti.
+                </p>
+
+                <p class="hero-nim">NIM: 202515005</p>
+            </div>
+
+            <div class="hero-media">
+                <div class="photo-frame">
+                    <img th:src="@{/image/profil.jpg}" alt="Foto Aliyya Raeni Chayara">
+                </div>
             </div>
         </section>
 
-        <!-- 2. PENDIDIKAN + DETAIL -->
-        <section id="pendidikan" class="page-panel tab-panel">
+        <!-- PENDIDIKAN -->
+        <section id="pendidikan" class="tab-panel subpage-section">
             <div id="pendidikan-list-view">
-                <p class="eyebrow">RIWAYAT BELAJAR</p>
-                <h1 class="page-title">Pendidikan</h1>
-                <p class="lead-text">Klik kartu pendidikan (misalnya SMA) untuk melihat cerita dan informasi detailnya.</p>
+                <p class="eyebrow">RIWAYAT PENDIDIKAN</p>
+                <h1 class="subpage-title">Pendidikan</h1>
+                <p class="subpage-lead">Klik salah satu kartu pendidikan untuk melihat cerita dan informasi detailnya.</p>
 
                 <div class="card-grid two-col">
-                    <article class="info-card card-link" th:each="edu : ${educations}"
-                             th:attr="data-id=${edu.id},data-periode=${edu.periode},data-jenjang=${edu.jenjang},data-institusi=${edu.institusi},data-jurusan=${edu.jurusan},data-cerita=${edu.detailCerita}">
-                        <span class="badge-pill" th:text="${edu.periode}">2022 - 2025</span>
+                    <article class="soft-card card-link" th:each="edu : ${educations}"
+                             th:attr="data-periode=${edu.periode},data-jenjang=${edu.jenjang},data-institusi=${edu.institusi},data-jurusan=${edu.jurusan},data-cerita=${edu.detailCerita}">
+                        <span class="badge-tag" th:text="${edu.periode}">2022 - 2025</span>
                         <h2 th:text="${edu.jenjang}">SMA</h2>
-                        <p class="card-subtitle" th:text="${edu.institusi}">SMAN 2 MUKOMUKO</p>
+                        <p class="card-institution" th:text="${edu.institusi}">SMAN 2 MUKOMUKO</p>
                         <p class="card-desc" th:text="${edu.jurusan}">Matematika dan Ilmu Pengetahuan Alam</p>
-                        <span class="card-cta">Lihat detail &rarr;</span>
+                        <span class="card-more">Lihat detail &rarr;</span>
                     </article>
                 </div>
             </div>
 
             <div id="pendidikan-detail-view" style="display: none;">
-                <button type="button" id="btn-kembali-pendidikan" class="btn-secondary btn-back">&larr; Kembali ke Pendidikan</button>
+                <button type="button" id="btn-kembali-pendidikan" class="btn-soft back-btn">&larr; Kembali ke Pendidikan</button>
                 <p class="eyebrow" id="detail-periode">PERIODE</p>
-                <h1 class="page-title" id="detail-jenjang">Jenjang</h1>
-                <h2 class="detail-institution" id="detail-institusi">Institusi</h2>
-                <p class="card-subtitle" id="detail-jurusan">Jurusan</p>
+                <h1 class="subpage-title" id="detail-jenjang">Jenjang</h1>
+                <h2 class="detail-institusi" id="detail-institusi">Institusi</h2>
+                <p class="card-institution" id="detail-jurusan">Jurusan</p>
 
-                <div class="detail-card">
-                    <span class="badge-pill">INFO PRIBADI &amp; CERITA</span>
-                    <p class="detail-story" id="detail-cerita">Cerita detail</p>
+                <div class="soft-card detail-story-card">
+                    <span class="badge-tag">INFO PRIBADI &amp; CERITA</span>
+                    <p class="detail-story-text" id="detail-cerita">Cerita detail</p>
                     <p class="detail-meta"><strong>Nama:</strong> <span th:text="${namaLengkap}">Aliyya Raeni Chayara</span></p>
                 </div>
             </div>
         </section>
 
-        <!-- 3. KEMAMPUAN -->
-        <section id="kemampuan" class="page-panel tab-panel">
-            <p class="eyebrow">KEMAMPUAN</p>
-            <h1 class="page-title">Kemampuan</h1>
-            <p class="lead-text">Keahlian teknis dan alat bantu yang sedang dipelajari serta digunakan.</p>
+        <!-- KEAHLIAN -->
+        <section id="keahlian" class="tab-panel subpage-section">
+            <p class="eyebrow">KEAHLIAN</p>
+            <h1 class="subpage-title">Keahlian</h1>
+            <p class="subpage-lead">Keterampilan dan teknologi yang sedang dipelajari serta digunakan.</p>
 
             <div class="card-grid three-col">
-                <article class="info-card" th:each="skill : ${skills}">
-                    <span class="badge-pill" th:text="${skill.tingkat}">Menengah</span>
+                <article class="soft-card" th:each="skill : ${skills}">
+                    <span class="badge-tag" th:text="${skill.tingkat}">Menengah</span>
                     <h2 th:text="${skill.nama}">Java &amp; Spring Boot</h2>
-                    <p class="card-desc" th:text="${skill.deskripsi}">Deskripsi kemampuan</p>
+                    <p class="card-desc" th:text="${skill.deskripsi}">Deskripsi keahlian</p>
                 </article>
             </div>
         </section>
 
-        <!-- 4. PROYEK -->
-        <section id="proyek" class="page-panel tab-panel">
-            <p class="eyebrow">KARYA &amp; LATIHAN</p>
-            <h1 class="page-title">Proyek</h1>
-            <p class="lead-text">Beberapa proyek dan latihan pengembangan aplikasi.</p>
+        <!-- PROYEK -->
+        <section id="proyek" class="tab-panel subpage-section">
+            <p class="eyebrow">KARYA &amp; PROYEK</p>
+            <h1 class="subpage-title">Proyek</h1>
+            <p class="subpage-lead">Beberapa proyek dan latihan pengembangan aplikasi.</p>
 
             <div class="card-grid two-col">
-                <article class="info-card" th:each="proj : ${projects}">
-                    <span class="badge-pill" th:text="${proj.kategori}">Web Aplikasi</span>
+                <article class="soft-card" th:each="proj : ${projects}">
+                    <span class="badge-tag" th:text="${proj.kategori}">Web Aplikasi</span>
                     <h2 th:text="${proj.judul}">Website Portofolio Pribadi</h2>
                     <p class="card-desc" th:text="${proj.ringkasan}">Ringkasan proyek</p>
-                    <p class="card-tech" th:text="${proj.teknologi}">Java, Spring Boot, Thymeleaf</p>
+                    <p class="card-tech" th:text="${proj.teknologi}">Java, Spring Boot, Thymeleaf, CSS</p>
                 </article>
             </div>
         </section>
 
-        <!-- 5. KONTAK SAYA -->
-        <section id="kontak" class="page-panel tab-panel">
+        <!-- KONTAK SAYA -->
+        <section id="kontak" class="tab-panel subpage-section">
             <p class="eyebrow">HUBUNGI SAYA</p>
-            <h1 class="page-title">Kontak Saya</h1>
-            <p class="lead-text">
+            <h1 class="subpage-title">Kontak Saya</h1>
+            <p class="subpage-lead">
                 Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Silakan kirimkan pesan melalui formulir di bawah ini, dan saya akan membalasnya sesegera mungkin.
             </p>
 
-            <div class="alert-success" th:if="${terkirim}">
+            <div class="alert-box" th:if="${terkirim}">
                 Pesan berhasil dikirim!
             </div>
 
@@ -138,21 +140,14 @@
                     <textarea id="pesan" rows="5" th:field="*{pesan}" placeholder="Tulis pesan Anda" required></textarea>
                 </div>
 
-                <button class="btn-primary" type="submit">Kirim Pesan</button>
+                <button class="btn-maroon" type="submit">Kirim Pesan</button>
             </form>
 
-            <p class="contact-email-line">
+            <p class="contact-email">
                 Email: <a th:href="'mailto:' + ${emailKontak}" th:text="${emailKontak}">aliyya@mhs.cwe.ac.id</a>
             </p>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span th:text="${namaLengkap}">Aliyya Raeni Chayara</span>
-            <a th:href="'mailto:' + ${emailKontak}" th:text="${emailKontak}">aliyya@mhs.cwe.ac.id</a>
-        </div>
-    </footer>
 
     <script>
         const navLinks = document.querySelectorAll("[data-tab]");
@@ -165,7 +160,7 @@
             document.querySelectorAll(".nav-links a").forEach(a => {
                 a.classList.toggle("active", a.getAttribute("data-tab") === tabName);
             });
-            if (tabName === "pendidikan") {
+            if (tabName === "pendidikan" && listView && detailView) {
                 listView.style.display = "block";
                 detailView.style.display = "none";
             }
@@ -191,10 +186,13 @@
             });
         });
 
-        document.getElementById("btn-kembali-pendidikan").addEventListener("click", () => {
-            listView.style.display = "block";
-            detailView.style.display = "none";
-        });
+        const btnKembali = document.getElementById("btn-kembali-pendidikan");
+        if (btnKembali) {
+            btnKembali.addEventListener("click", () => {
+                listView.style.display = "block";
+                detailView.style.display = "none";
+            });
+        }
 
         if (document.body.dataset.terkirim === "true") {
             bukaTab("kontak");

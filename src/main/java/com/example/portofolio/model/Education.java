@@ -8,4 +8,3 @@ public record Education(
         String jurusan,
         String detailCerita
 ) {}
-

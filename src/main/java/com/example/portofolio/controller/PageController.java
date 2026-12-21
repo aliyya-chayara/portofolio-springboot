@@ -27,7 +27,6 @@ public class PageController {
         model.addAttribute("educations", portfolioService.getEducations());
         model.addAttribute("skills", portfolioService.getSkills());
         model.addAttribute("projects", portfolioService.getProjects());
-
         if (!model.containsAttribute("contactForm")) {
             model.addAttribute("contactForm", new ContactMessage("", "", ""));
         }

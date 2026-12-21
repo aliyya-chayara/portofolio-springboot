@@ -53,13 +53,13 @@ public class PortfolioService {
             new Project(
                     "Website Portofolio Pribadi",
                     "Web Aplikasi",
-                    "Aplikasi web portofolio multi-halaman yang menampilkan profil, riwayat pendidikan, kemampuan, proyek, dan formulir kontak.",
+                    "Aplikasi web portofolio yang menampilkan beranda profil, riwayat pendidikan, keahlian, proyek, dan formulir kontak.",
                     "Java, Spring Boot, Thymeleaf, CSS"
             ),
             new Project(
                     "Catatan & Latihan Pemrograman",
                     "Pengembangan Web",
-                    "Kumpulan latihan pembuatan halaman, komponen antarmuka, dan alur navigasi antarhalaman.",
+                    "Kumpulan latihan pembuatan halaman, komponen antarmuka, dan alur navigasi.",
                     "HTML5, CSS3, Git"
             )
     );
