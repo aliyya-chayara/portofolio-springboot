@@ -70,9 +70,9 @@ public class PortfolioService {
         private List<Skill> createSkills() {
         List<Skill> list = new ArrayList<>();
         list.add(new Skill(1L, "Java", "Menengah", "Backend"));
-        list.add(new Skill(2L, "Spring Boot", "Menengah", "Backend"));
-        list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
-        list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
+        list.add(new Skill(2L, "Spring Boot", "Dasar", "Backend"));
+        list.add(new Skill(3L, "HTML & CSS", "Dasar", "Frontend"));
+        list.add(new Skill(4L, "Git & GitHub", "Dasar", "Tools"));
         list.add(new Skill(5L, "SQL", "Menengah", "Database"));
 
         return list;
