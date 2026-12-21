@@ -77,7 +77,7 @@
                     <h3 th:text="${skill.nama}">Nama Skill</h3>
                     <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}"
                        th:text="${skill.kategori}">Kategori</p>
-                    <p class="card-desc" th:if="${skill.keterangan != null and !#strings.isEmpty(skill.keterangan)}"
+                    <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}" th:text="${skill.kategori}">Kategori</p>
                        th:text="${skill.keterangan}">Keterangan singkat</p>
                 </article>
             </div>
