@@ -23,7 +23,7 @@
     <header id="profil" class="hero-section">
         <div class="hero-grid">
             <div class="hero-text">
-                <p class="eyebrow">HALO, SELAMAT DATANG DI PORTOFOLIO SAYA !!</p>
+                <p class="eyebrow">HALO, SELAMAT DATANG DI PORTOFOLIO SAYA ✨</p>
                 <h1 class="hero-greeting">
                     Hai, saya
                     <span class="hero-name" th:text="${profile.nama}">Nama Lengkap</span>
@@ -72,7 +72,10 @@
                 <h2>Keahlian</h2>
             </div>
             <div class="skill-cloud">
-                <div class="skill-pill" th:each="skill : ${skills}" th:text="${skill.nama}">Skill</div>
+                <div class="skill-pill" th:each="skill : ${skills}">
+                    <span class="skill-name" th:text="${skill.nama}">Skill</span>
+                    <span class="skill-level" th:text="${skill.level}">Menengah</span>
+                </div>
             </div>
         </section>
 
@@ -120,12 +123,8 @@
             </form>
 
             <p class="social-line">
-    Follow me on Instagram — <a href="https://instagram.com/aliiyaarnchyr" target="_blank">@aliiyaarnchyr</a>
-    <br>
-    Email — <a href="mailto:aliyya@mhs.cwe.ac.id">aliyya@mhs.cwe.ac.id</a>
-    <br>
-    GitHub — <a href="https://github.com/aliyya-chayara" target="_blank">github.com/aliyya-chayara</a>
-</p>
+                Follow me on Instagram — <a href="https://instagram.com/username_kamu" target="_blank" rel="noopener noreferrer">@username_kamu</a>
+            </p>
         </section>
     </main>
 </body>

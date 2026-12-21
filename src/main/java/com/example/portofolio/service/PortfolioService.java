@@ -31,19 +31,18 @@ public class PortfolioService {
     }
 
     private Profile createProfile() {
-    return new Profile(
-        "ALIYYA RAENI CHAYARA",
-        "202515005",
-        "Teknologi Rekayasa Perangkat Lunak",
-        "/image/WhatsApp Image 2026-12-20 at 19.24.30.jpeg",
-        "Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi dengan program studi Teknologi Rekayasa Perangkat Lunak, yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi terkini. Aku juga aktif mengikuti berbagai kegiatan kampus terutama dalam lingkungan program studi, yang memungkinkan aku untuk terus mengembangkan keterampilan dan pengetahuan di bidang teknologi.",
-        "aliyya@mhs.cwe.ac.id",
-        "https://github.com/aliyya-chayara"
-    );
-}
+        return new Profile(
+                "ALIYYA RAENI CHAYARA",
+                "202515005",
+                "Teknologi Rekayasa Perangkat Lunak",
+                "/image/WhatsApp Image 2026-12-20 at 19.24.30.jpeg",
+                "Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi dengan program studi Teknologi Rekayasa Perangkat Lunak, yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi terkini. Aku juga aktif mengikuti berbagai kegiatan kampus terutama dalam lingkungan program studi, yang memungkinkan aku untuk terus mengembangkan keterampilan dan pengetahuan di bidang teknologi.",
+                "aliyya@mhs.cwe.ac.id",
+                "https://github.com/aliyya-chayara"
+        );
+    }
 
-
-        private List<Education> createEducations() {
+    private List<Education> createEducations() {
         List<Education> list = new ArrayList<>();
         list.add(new Education(
                 "D4 / Sarjana Terapan",
@@ -60,18 +59,18 @@ public class PortfolioService {
         return list;
     }
 
-
-        private List<Skill> createSkills() {
+    private List<Skill> createSkills() {
         List<Skill> list = new ArrayList<>();
+        // Argumen ke-3 adalah tingkat kemampuan: "Dasar", "Menengah", atau "Mahir"
         list.add(new Skill(1L, "Java", "Menengah", "Backend"));
-        list.add(new Skill(2L, "Spring Boot", "Menengah", "Backend"));
+        list.add(new Skill(2L, "Spring Boot", "Dasar", "Backend"));
         list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
         list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
-        list.add(new Skill(5L, "SQL", "Menengah", "Database"));
+        list.add(new Skill(5L, "SQL", "Dasar", "Database"));
         return list;
     }
 
-        private List<Project> createProjects() {
+    private List<Project> createProjects() {
         List<Project> list = new ArrayList<>();
         list.add(new Project(
                 1L,
@@ -115,9 +114,9 @@ public class PortfolioService {
     }
 
     public ContactMessage addMessage(ContactMessage message) {
-    message.setId(messageIdCounter.getAndIncrement());
-    message.setDikirimPada(LocalDateTime.now());
-    messages.add(message);
-    return message;
-}
+        message.setId(messageIdCounter.getAndIncrement());
+        message.setDikirimPada(LocalDateTime.now());
+        messages.add(message);
+        return message;
+    }
 }
