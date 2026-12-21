@@ -2,95 +2,104 @@ package com.example.portofolio.service;
 
 import com.example.portofolio.model.ContactMessage;
 import com.example.portofolio.model.Education;
+import com.example.portofolio.model.Profile;
 import com.example.portofolio.model.Project;
 import com.example.portofolio.model.Skill;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class PortfolioService {
 
-    private final List<Education> educations = List.of(
-            new Education(
-                    1L,
-                    "2025 - SEKARANG",
-                    "D4 / Sarjana Terapan",
-                    "Politeknik Kelapa Sawit Citra Widya Edukasi",
-                    "Teknologi Rekayasa Perangkat Lunak",
-                    "Saat ini menempuh pendidikan Teknologi Rekayasa Perangkat Lunak dan sedang mendalami pengembangan aplikasi web, Java, serta Spring Boot. Fokus utama saya adalah membiasakan diri menulis kode yang rapi dan membangun proyek-proyek latihan secara bertahap."
-            ),
-            new Education(
-                    2L,
-                    "2022 - 2025",
-                    "SMA",
-                    "SMAN 2 MUKOMUKO",
-                    "Matematika dan Ilmu Pengetahuan Alam",
-                    "Selama bersekolah di SMAN 2 Mukomuko, saya belajar mengatur waktu, bekerja sama dalam tugas kelompok, dan membangun kebiasaan belajar yang konsisten. Masa SMA menjadi titik awal ketertarikan saya pada dunia teknologi dan pemecahan masalah."
-            )
-    );
-
-    private final List<Skill> skills = List.of(
-            new Skill(
-                    "Java & Spring Boot",
-                    "Menengah",
-                    "Membangun aplikasi web berbasis MVC, routing halaman, dan pengolahan data terstruktur."
-            ),
-            new Skill(
-                    "HTML, CSS & Thymeleaf",
-                    "Menengah",
-                    "Menyusun antarmuka halaman web yang responsif dan dinamis dengan template Thymeleaf."
-            ),
-            new Skill(
-                    "Git & GitHub",
-                    "Dasar - Menengah",
-                    "Mengelola riwayat perubahan kode, commit, dan sinkronisasi repositori proyek."
-            )
-    );
-
-    private final List<Project> projects = List.of(
-            new Project(
-                    "Website Portofolio Pribadi",
-                    "Web Aplikasi",
-                    "Aplikasi web portofolio yang menampilkan beranda profil, riwayat pendidikan, keahlian, proyek, dan formulir kontak.",
-                    "Java, Spring Boot, Thymeleaf, CSS"
-            ),
-            new Project(
-                    "Catatan & Latihan Pemrograman",
-                    "Pengembangan Web",
-                    "Kumpulan latihan pembuatan halaman, komponen antarmuka, dan alur navigasi.",
-                    "HTML5, CSS3, Git"
-            )
-    );
-
+    private final Profile profile;
+    private final List<Education> educations;
+    private final List<Skill> skills;
+    private final List<Project> projects;
     private final List<ContactMessage> messages = new ArrayList<>();
+    private final AtomicLong messageIdCounter = new AtomicLong(1);
 
-    public String getSiteTitle() {
-        return "ALIYYA RAENI CHAYARA — Portofolio";
+    public PortfolioService() {
+        this.profile = createProfile();
+        this.educations = createEducations();
+        this.skills = createSkills();
+        this.projects = createProjects();
     }
 
-    public String getBrandName() {
-        return "Portofolio.";
+    private Profile createProfile() {
+    return new Profile(
+        "ALIYYA RAENI CHAYARA",
+        "202515005",
+        "Teknologi Rekayasa Perangkat Lunak",
+        "/image/WhatsApp Image 2026-12-20 at 19.24.30.jpeg",
+        "Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi dengan program studi Teknologi Rekayasa Perangkat Lunak, yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi terkini. Aku juga aktif mengikuti berbagai kegiatan kampus terutama dalam lingkungan program studi, yang memungkinkan aku untuk terus mengembangkan keterampilan dan pengetahuan di bidang teknologi.",
+        "aliyya@mhs.cwe.ac.id",
+        "https://github.com/aliyya-chayara"
+    );
+}
+
+
+        private List<Education> createEducations() {
+        List<Education> list = new ArrayList<>();
+        list.add(new Education(
+                "D4 / Sarjana Terapan",
+                "Politeknik Kelapa Sawit Citra Widya Edukasi",
+                "2025 - Sekarang",
+                "Teknologi Rekayasa Perangkat Lunak"
+        ));
+        list.add(new Education(
+                "SMA",
+                "SMAN 2 MUKOMUKO",
+                "2022 - 2025",
+                "Matematika dan Ilmu Pengetahuan Alam"
+        ));
+        return list;
     }
 
-    public String getNamaLengkap() {
-        return "Aliyya Raeni Chayara";
+
+        private List<Skill> createSkills() {
+        List<Skill> list = new ArrayList<>();
+        list.add(new Skill(1L, "Java", "Menengah", "Backend"));
+        list.add(new Skill(2L, "Spring Boot", "Menengah", "Backend"));
+        list.add(new Skill(3L, "HTML & CSS", "Menengah", "Frontend"));
+        list.add(new Skill(4L, "Git & GitHub", "Menengah", "Tools"));
+        list.add(new Skill(5L, "SQL", "Menengah", "Database"));
+        return list;
     }
 
-    public String getEmailKontak() {
-        return "aliyya@mhs.cwe.ac.id";
+        private List<Project> createProjects() {
+        List<Project> list = new ArrayList<>();
+        list.add(new Project(
+                1L,
+                "Aplikasi Portofolio Web",
+                "Website portofolio pribadi untuk menampilkan profil, pendidikan, keahlian, proyek, dan form kontak.",
+                "Java, Spring Boot, Thymeleaf, HTML/CSS"
+        ));
+        list.add(new Project(
+                2L,
+                "Sistem Manajemen Tugas",
+                "Aplikasi sederhana untuk mencatat daftar tugas harian, tenggat waktu, dan status penyelesaian.",
+                "Java, Spring Boot, MySQL"
+        ));
+        list.add(new Project(
+                3L,
+                "Landing Page Kampus",
+                "Halaman informasi kegiatan mahasiswa dan profil program studi dengan tampilan responsif.",
+                "HTML, CSS, JavaScript"
+        ));
+        return list;
+    }
+
+    public Profile getProfile() {
+        return profile;
     }
 
     public List<Education> getEducations() {
         return educations;
-    }
-
-    public Education findEducationById(Long id) {
-        return educations.stream()
-                .filter(edu -> edu.id().equals(id))
-                .findFirst()
-                .orElse(null);
     }
 
     public List<Skill> getSkills() {
@@ -101,11 +110,14 @@ public class PortfolioService {
         return projects;
     }
 
-    public void addMessage(ContactMessage message) {
-        messages.add(message);
+    public List<ContactMessage> getMessages() {
+        return Collections.unmodifiableList(messages);
     }
 
-    public List<ContactMessage> getMessages() {
-        return List.copyOf(messages);
-    }
+    public ContactMessage addMessage(ContactMessage message) {
+    message.setId(messageIdCounter.getAndIncrement());
+    message.setDikirimPada(LocalDateTime.now());
+    messages.add(message);
+    return message;
+}
 }

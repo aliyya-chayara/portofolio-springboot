@@ -1,50 +1,63 @@
 package com.example.portofolio.controller;
 
-import com.example.portofolio.model.ContactMessage;
-import com.example.portofolio.model.Education;
-import com.example.portofolio.model.Project;
-import com.example.portofolio.model.Skill;
-import com.example.portofolio.service.PortfolioService;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-import java.util.Map;
+import com.example.portofolio.model.ContactMessage;
+import com.example.portofolio.model.Education;
+import com.example.portofolio.model.Profile;
+import com.example.portofolio.model.Project;
+import com.example.portofolio.model.Skill;
+import com.example.portofolio.service.PortfolioService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api")
 public class ApiController {
 
-    private final PortfolioService portfolioService;
+    private final PortfolioService service;
 
-    public ApiController(PortfolioService portfolioService) {
-        this.portfolioService = portfolioService;
+    public ApiController(PortfolioService service) {
+        this.service = service;
     }
 
-    @GetMapping("/pendidikan")
+    @GetMapping("/profile")
+    public Profile getProfile() {
+        return service.getProfile();
+    }
+
+    @GetMapping("/educations")
     public List<Education> getEducations() {
-        return portfolioService.getEducations();
+        return service.getEducations();
     }
 
-    @GetMapping("/kemampuan")
+    @GetMapping("/skills")
     public List<Skill> getSkills() {
-        return portfolioService.getSkills();
+        return service.getSkills();
     }
 
-    @GetMapping("/proyek")
+    @GetMapping("/projects")
     public List<Project> getProjects() {
-        return portfolioService.getProjects();
+        return service.getProjects();
     }
 
-    @PostMapping("/kontak")
-    public Map<String, Object> postMessage(@RequestBody ContactMessage message) {
-        portfolioService.addMessage(message);
-        return Map.of(
-                "status", "ok",
-                "message", "Pesan berhasil dikirim!"
+    @PostMapping("/contact")
+    public ResponseEntity<?> createMessage(@Valid @RequestBody ContactMessage message) {
+        ContactMessage saved = service.addMessage(message);
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+            Map.of(
+                "message", "Pesan berhasil dikirim",
+                "data", saved
+            )
         );
     }
 }
