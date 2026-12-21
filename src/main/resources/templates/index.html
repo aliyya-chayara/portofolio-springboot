@@ -3,160 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${profile != null ? profile.nama + ' — Portofolio' : 'Portofolio'}">Portofolio</title>
+    <title th:text="${siteTitle}">ALIYYA RAENI CHAYARA — Portofolio</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .tab-panel { display: none; }
+        .tab-panel.is-active { display: block; }
+        .detail-card { margin-top: 20px; padding: 24px; border-radius: 14px; border: 1px solid #eadce0; background: #fdf4f6; }
+        .btn-back { margin-bottom: 16px; }
+    </style>
 </head>
-<body id="beranda">
-    <nav class="navbar">
-        <div class="nav-inner">
-            <a href="#beranda" class="brand-logo">Portofolio<span>.</span> 🌸</a>
-            <div class="nav-links">
-                <a href="#beranda">Beranda</a>
-                <a href="#pendidikan">Pendidikan</a>
-                <a href="#keahlian">Keahlian</a>
-                <a href="#proyek">Proyek</a>
-                <a href="#kontak" class="nav-cta">Kontak Saya</a>
-            </div>
-        </div>
-    </nav>
+<body th:data-terkirim="${terkirim} ? 'true' : 'false'">
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a class="brand" href="#" data-tab="profil">
+                <span th:text="${brandName}">Portofolio.</span>
+                <span class="brand-flower" aria-hidden="true">&#10047;</span>
+            </a>
 
-    <header id="profil" class="hero-section">
-        <div class="hero-grid">
-            <div class="hero-text">
-                <p class="eyebrow">HALO, SELAMAT DATANG DI PORTOFOLIO SAYA ✨</p>
-                <h1 class="hero-greeting">
-                    Hai, saya
-                    <span class="hero-name" th:text="${profile.nama}">Nama Lengkap</span>
-                </h1>
-                <p class="hero-prodi" th:text="${profile.programStudi}">Program Studi</p>
-                <p class="hero-desc" th:text="${profile.deskripsi}">Deskripsi singkat</p>
-                <p class="hero-nim" th:if="${profile.nim != null and !#strings.isEmpty(profile.nim)}"
-                   th:text="'NIM: ' + ${profile.nim}">NIM</p>
-
-                <div class="hero-actions">
-                    <a href="#proyek" class="btn-primary">Lihat Proyek Saya</a>
-                    <a href="#kontak" class="btn-secondary">Hubungi Saya</a>
-                </div>
-            </div>
-
-            <div class="hero-photo-wrap">
-                <div class="photo-arch">
-                    <img th:if="${profile != null and profile.fotoUrl != null and !#strings.isEmpty(profile.fotoUrl)}"
-                         th:src="@{${profile.fotoUrl}}"
-                         th:alt="${profile.nama}"
-                         class="profile-photo">
-                </div>
-            </div>
+            <nav class="nav-links" aria-label="Navigasi Utama">
+                <a href="#profil" data-tab="profil" class="active">Profil</a>
+                <a href="#pendidikan" data-tab="pendidikan">Pendidikan</a>
+                <a href="#kemampuan" data-tab="kemampuan">Kemampuan</a>
+                <a href="#proyek" data-tab="proyek">Proyek</a>
+                <a href="#kontak" data-tab="kontak" class="nav-cta">Kontak Saya</a>
+            </nav>
         </div>
     </header>
 
-    <main class="content-stack">
-       <section id="pendidikan" class="section-box">
-    <div class="card-grid">
-        <article class="soft-card" th:each="edu : ${educations}">
-            <span class="badge-pink" th:text="${edu.periode}">Periode</span>
-            <h3 th:text="${edu.jenjang}">Jenjang</h3>
-            <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
-            <p class="card-desc" th:text="${edu.keterangan}">Keterangan</p>
-        </article>
-    </div>
-    <div class="card-grid">
-    <article class="soft-card" th:each="edu : ${educations}">
-        <a th:href="@{/pendidikan/{id}(id=${edu.id})}" style="text-decoration: none; color: inherit; display: block;">
-            <span class="badge-pink" th:text="${edu.periode}">Periode</span>
-            <h3 th:text="${edu.jenjang}">Jenjang</h3>
-            <p class="card-subtitle" th:text="${edu.institusi}">Institusi</p>
-            <p class="card-desc" th:text="${edu.jurusan}">Jurusan</p>
-        </a>
-    </article>
-</div>
-
-</section>
-
+    <main class="container page-main">
+        <!-- 1. PROFIL -->
+        <section id="profil" class="page-panel tab-panel is-active">
+            <p class="eyebrow">PROFIL</p>
+            <h1 class="page-title" th:text="${namaLengkap}">Aliyya Raeni Chayara</h1>
+            <p class="lead-text">
+                Selamat datang di halaman portofolio saya. Klik menu di atas untuk berpindah tampilan ke Pendidikan, Kemampuan, Proyek, dan Kontak Saya.
+            </p>
+            <div class="quick-links">
+                <a href="#pendidikan" data-tab="pendidikan" class="btn-primary">Lihat Pendidikan</a>
+                <a href="#kontak" data-tab="kontak" class="btn-secondary">Kontak Saya</a>
+            </div>
         </section>
 
-                       <section id="keahlian" class="section-box">
-            <div class="section-head">
-                <span class="section-tag">KEMAMPUAN</span>
-                <h2>Keahlian</h2>
+        <!-- 2. PENDIDIKAN + DETAIL -->
+        <section id="pendidikan" class="page-panel tab-panel">
+            <div id="pendidikan-list-view">
+                <p class="eyebrow">RIWAYAT BELAJAR</p>
+                <h1 class="page-title">Pendidikan</h1>
+                <p class="lead-text">Klik kartu pendidikan (misalnya SMA) untuk melihat cerita dan informasi detailnya.</p>
+
+                <div class="card-grid two-col">
+                    <article class="info-card card-link" th:each="edu : ${educations}"
+                             th:attr="data-id=${edu.id},data-periode=${edu.periode},data-jenjang=${edu.jenjang},data-institusi=${edu.institusi},data-jurusan=${edu.jurusan},data-cerita=${edu.detailCerita}">
+                        <span class="badge-pill" th:text="${edu.periode}">2022 - 2025</span>
+                        <h2 th:text="${edu.jenjang}">SMA</h2>
+                        <p class="card-subtitle" th:text="${edu.institusi}">SMAN 2 MUKOMUKO</p>
+                        <p class="card-desc" th:text="${edu.jurusan}">Matematika dan Ilmu Pengetahuan Alam</p>
+                        <span class="card-cta">Lihat detail &rarr;</span>
+                    </article>
+                </div>
             </div>
-                        <div class="card-grid">
-                <article class="soft-card" th:each="skill : ${skills}">
-                    <span class="badge-pink" th:text="${skill.tingkatPenguasaan}">Menengah</span>
-                    <h3 th:text="${skill.nama}">Nama Skill</h3>
-                    <p class="card-desc" th:if="${skill.kategori != null and !#strings.isEmpty(skill.kategori)}"
-                       th:text="${skill.kategori}">Kategori</p>
-                    <p class="card-desc" th:if="${skill.keterangan != null and !#strings.isEmpty(skill.keterangan)}"
-                       th:text="${skill.keterangan}">Keterangan singkat</p>
+
+            <div id="pendidikan-detail-view" style="display: none;">
+                <button type="button" id="btn-kembali-pendidikan" class="btn-secondary btn-back">&larr; Kembali ke Pendidikan</button>
+                <p class="eyebrow" id="detail-periode">PERIODE</p>
+                <h1 class="page-title" id="detail-jenjang">Jenjang</h1>
+                <h2 class="detail-institution" id="detail-institusi">Institusi</h2>
+                <p class="card-subtitle" id="detail-jurusan">Jurusan</p>
+
+                <div class="detail-card">
+                    <span class="badge-pill">INFO PRIBADI &amp; CERITA</span>
+                    <p class="detail-story" id="detail-cerita">Cerita detail</p>
+                    <p class="detail-meta"><strong>Nama:</strong> <span th:text="${namaLengkap}">Aliyya Raeni Chayara</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KEMAMPUAN -->
+        <section id="kemampuan" class="page-panel tab-panel">
+            <p class="eyebrow">KEMAMPUAN</p>
+            <h1 class="page-title">Kemampuan</h1>
+            <p class="lead-text">Keahlian teknis dan alat bantu yang sedang dipelajari serta digunakan.</p>
+
+            <div class="card-grid three-col">
+                <article class="info-card" th:each="skill : ${skills}">
+                    <span class="badge-pill" th:text="${skill.tingkat}">Menengah</span>
+                    <h2 th:text="${skill.nama}">Java &amp; Spring Boot</h2>
+                    <p class="card-desc" th:text="${skill.deskripsi}">Deskripsi kemampuan</p>
                 </article>
             </div>
         </section>
 
+        <!-- 4. PROYEK -->
+        <section id="proyek" class="page-panel tab-panel">
+            <p class="eyebrow">KARYA &amp; LATIHAN</p>
+            <h1 class="page-title">Proyek</h1>
+            <p class="lead-text">Beberapa proyek dan latihan pengembangan aplikasi.</p>
 
-
-        <section id="proyek" class="section-box">
-            <div class="section-head">
-                <span class="section-tag">KARYA &amp; LATIHAN</span>
-                <h2>Proyek</h2>
-            </div>
-            <div class="card-grid">
-                <article class="soft-card" th:each="proj : ${projects}">
-                    <h3 th:text="${proj.judul}">Judul Proyek</h3>
-                    <p class="card-desc" th:text="${proj.deskripsi}">Deskripsi Proyek</p>
+            <div class="card-grid two-col">
+                <article class="info-card" th:each="proj : ${projects}">
+                    <span class="badge-pill" th:text="${proj.kategori}">Web Aplikasi</span>
+                    <h2 th:text="${proj.judul}">Website Portofolio Pribadi</h2>
+                    <p class="card-desc" th:text="${proj.ringkasan}">Ringkasan proyek</p>
+                    <p class="card-tech" th:text="${proj.teknologi}">Java, Spring Boot, Thymeleaf</p>
                 </article>
             </div>
         </section>
 
-        <section id="kontak" class="section-box">
-            <div class="section-head">
-                <span class="section-tag">HUBUNGI SAYA</span>
-                <h2>Kontak Saya</h2>
-                <p class="section-lead">
-                    Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Silakan kirimkan pesan melalui formulir di bawah ini, dan saya akan membalasnya sesegera mungkin.
-                </p>
+        <!-- 5. KONTAK SAYA -->
+        <section id="kontak" class="page-panel tab-panel">
+            <p class="eyebrow">HUBUNGI SAYA</p>
+            <h1 class="page-title">Kontak Saya</h1>
+            <p class="lead-text">
+                Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Silakan kirimkan pesan melalui formulir di bawah ini, dan saya akan membalasnya sesegera mungkin.
+            </p>
+
+            <div class="alert-success" th:if="${terkirim}">
+                Pesan berhasil dikirim!
             </div>
 
-            <p class="notice success" th:if="${contactSuccess}" th:text="${contactSuccess}"></p>
-            <p class="notice error" th:if="${contactError}" th:text="${contactError}"></p>
+            <form class="contact-form" th:action="@{/kontak}" th:object="${contactForm}" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama">NAMA</label>
+                        <input id="nama" type="text" th:field="*{nama}" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">EMAIL</label>
+                        <input id="email" type="email" th:field="*{email}" placeholder="nama@email.com" required>
+                    </div>
+                </div>
 
-            <form class="form-layout" th:action="@{/contact}" th:object="${contactMessage}" method="post">
-                <div class="field-group">
-                    <label for="nama">Nama</label>
-                    <input id="nama" type="text" th:field="*{nama}" placeholder="Masukkan nama Anda" required>
+                <div class="form-group">
+                    <label for="pesan">PESAN</label>
+                    <textarea id="pesan" rows="5" th:field="*{pesan}" placeholder="Tulis pesan Anda" required></textarea>
                 </div>
-                <div class="field-group">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" th:field="*{email}" placeholder="nama@email.com" required>
-                </div>
-                <div class="field-group full-col">
-                    <label for="pesan">Pesan</label>
-                    <textarea id="pesan" rows="4" th:field="*{pesan}" placeholder="Tulis pesan Anda" required></textarea>
-                </div>
-                <div class="full-col">
-                    <button type="submit" class="btn-primary">Kirim Pesan</button>
-                </div>
+
+                <button class="btn-primary" type="submit">Kirim Pesan</button>
             </form>
 
-            <div class="contact-links">
-    <p>
-        Email:
-        <a href="mailto:aliyya@mhs.cwe.ac.id">aliyya@mhs.cwe.ac.id</a>
-    </p>
-    <p>
-        GitHub:
-        <a href="https://github.com/aliyya-chayara" target="_blank" rel="noopener noreferrer">
-            github.com/aliyya-chayara
-        </a>
-    </p>
-    <p>
-        Follow me on Instagram —
-        <a href="https://instagram.com/aliiyyaarnchyr" target="_blank" rel="noopener noreferrer">
-            @aliiyyaarnchyr
-        </a>
-    </p>
-</div>
-
+            <p class="contact-email-line">
+                Email: <a th:href="'mailto:' + ${emailKontak}" th:text="${emailKontak}">aliyya@mhs.cwe.ac.id</a>
+            </p>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span th:text="${namaLengkap}">Aliyya Raeni Chayara</span>
+            <a th:href="'mailto:' + ${emailKontak}" th:text="${emailKontak}">aliyya@mhs.cwe.ac.id</a>
+        </div>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll("[data-tab]");
+        const panels = document.querySelectorAll(".tab-panel");
+        const listView = document.getElementById("pendidikan-list-view");
+        const detailView = document.getElementById("pendidikan-detail-view");
+
+        function bukaTab(tabName) {
+            panels.forEach(p => p.classList.toggle("is-active", p.id === tabName));
+            document.querySelectorAll(".nav-links a").forEach(a => {
+                a.classList.toggle("active", a.getAttribute("data-tab") === tabName);
+            });
+            if (tabName === "pendidikan") {
+                listView.style.display = "block";
+                detailView.style.display = "none";
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        navLinks.forEach(el => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                bukaTab(el.getAttribute("data-tab"));
+            });
+        });
+
+        document.querySelectorAll("#pendidikan-list-view .card-link").forEach(card => {
+            card.addEventListener("click", () => {
+                document.getElementById("detail-periode").textContent = card.dataset.periode;
+                document.getElementById("detail-jenjang").textContent = card.dataset.jenjang;
+                document.getElementById("detail-institusi").textContent = card.dataset.institusi;
+                document.getElementById("detail-jurusan").textContent = card.dataset.jurusan;
+                document.getElementById("detail-cerita").textContent = card.dataset.cerita;
+                listView.style.display = "none";
+                detailView.style.display = "block";
+            });
+        });
+
+        document.getElementById("btn-kembali-pendidikan").addEventListener("click", () => {
+            listView.style.display = "block";
+            detailView.style.display = "none";
+        });
+
+        if (document.body.dataset.terkirim === "true") {
+            bukaTab("kontak");
+        }
+    </script>
 </body>
 </html>
